@@ -1,0 +1,94 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+:root{--primary:#006B5E;--primary-dark:#004d44;--gray:#64748b;--light:#f8fafc;--success:#10b981;--warning:#f59e0b;--danger:#ef4444}
+.dashboard{max-width:1400px;margin:0 auto}
+.welcome-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:24px;padding:35px;color:white;margin-bottom:35px;position:relative;overflow:hidden}
+.welcome-card::before{content:'';position:absolute;top:-50%;right:-30%;width:60%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%)}
+.welcome-card h1{font-size:32px;margin-bottom:10px;position:relative;z-index:1}
+.welcome-card p{font-size:14px;opacity:0.9;position:relative;z-index:1}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-bottom:35px}
+.stat-card{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;transition:all 0.3s}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,0.1)}
+.stat-icon{width:55px;height:55px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.stat-icon i{font-size:24px;color:white}
+.stat-number{font-size:32px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:12px;color:var(--gray);margin-top:5px;text-transform:uppercase;letter-spacing:0.5px}
+.row-2{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-bottom:35px}
+.card{background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;overflow:hidden}
+.card-header{padding:18px 25px;border-bottom:1px solid #e2e8f0;background:var(--light)}
+.card-header h3{font-size:16px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px}
+.progress-bar{background:#e2e8f0;border-radius:10px;height:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:10px}
+.priority-item{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:var(--light);border-radius:12px;margin-bottom:10px;transition:all 0.3s}
+.priority-item:hover{background:#e2e8f0}
+.rank-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e2e8f0}
+.rank-item:last-child{border-bottom:none}
+.rank-number{width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:700;margin-right:15px}
+.badge{padding:5px 14px;border-radius:30px;font-size:11px;font-weight:600}
+.badge-open{background:#dbeafe;color:#1d4ed8}
+.badge-progress{background:#fef3c7;color:#b45309}
+.badge-resolved{background:#d1fae5;color:#065f46}
+.badge-closed{background:#f1f5f9;color:#475569}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:15px;background:var(--light);text-align:left;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase}
+.data-table td{padding:15px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.data-table tr:hover{background:var(--light)}
+@media(max-width:768px){.stats-grid,.row-2{grid-template-columns:1fr}}
+</style>
+
+<div class="dashboard">
+<div class="welcome-card">
+<h1><i class="fas fa-chart-line"></i> Espace Administration</h1>
+<p>Bienvenue {{ user.username }}, gérez votre plateforme de support</p>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-ticket-alt"></i></div><div class="stat-number">75</div><div class="stat-label">Tickets totaux</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-number">28</div><div class="stat-label">Résolus</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-spinner"></i></div><div class="stat-number">22</div><div class="stat-label">En cours</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div><div class="stat-number">15</div><div class="stat-label">Urgents</div></div>
+</div>
+
+<div class="row-2">
+<div class="card"><div class="card-header"><h3><i class="fas fa-chart-pie"></i> Répartition par statut</h3></div><div style="padding:20px">
+<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>📋 Ouverts</span><strong>15</strong></div><div class="progress-bar"><div class="progress-fill" style="background:#1d4ed8;width:20%"></div></div></div>
+<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>🔄 En cours</span><strong>22</strong></div><div class="progress-bar"><div class="progress-fill" style="background:#b45309;width:29%"></div></div></div>
+<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>✅ Résolus</span><strong>28</strong></div><div class="progress-bar"><div class="progress-fill" style="background:#065f46;width:37%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>🔒 Fermés</span><strong>10</strong></div><div class="progress-bar"><div class="progress-fill" style="background:#475569;width:13%"></div></div></div>
+</div></div>
+
+<div class="card"><div class="card-header"><h3><i class="fas fa-exclamation-triangle"></i> Priorités</h3></div><div style="padding:20px">
+<div class="priority-item"><span>🟢 Faible</span><strong>20</strong></div>
+<div class="priority-item"><span>🟠 Moyenne</span><strong>30</strong></div>
+<div class="priority-item"><span>🔴 Élevée</span><strong>15</strong></div>
+</div></div>
+</div>
+
+<div class="card"><div class="card-header"><h3><i class="fas fa-trophy"></i> Classement des utilisateurs</h3></div><div style="padding:0 25px">
+<div class="rank-item"><div><span class="rank-number">1</span> <strong>yassine</strong></div><div><strong style="color:#006B5E">28</strong> tickets</div></div>
+<div class="rank-item"><div><span class="rank-number">2</span> <strong>karima</strong></div><div><strong style="color:#006B5E">22</strong> tickets</div></div>
+<div class="rank-item"><div><span class="rank-number">3</span> <strong>hamid</strong></div><div><strong style="color:#006B5E">18</strong> tickets</div></div>
+<div class="rank-item"><div><span class="rank-number">4</span> <strong>salma</strong></div><div><strong style="color:#006B5E">15</strong> tickets</div></div>
+<div class="rank-item"><div><span class="rank-number">5</span> <strong>rachid</strong></div><div><strong style="color:#006B5E">12</strong> tickets</div></div>
+</div></div>
+
+<div class="card"><div class="card-header"><h3><i class="fas fa-history"></i> Derniers tickets créés</h3></div><div style="overflow-x:auto">
+<table class="data-table">
+<thead><tr><th>Titre</th><th>Créateur</th><th>Statut</th><th>Priorité</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:500">Problème connexion WiFi</a><td>yassine</a><td><span class="badge badge-open">Ouvert</span></a><td>Haute</a><td>14/05/2026</a></tr>
+<tr><td style="font-weight:500">Lenteur ordinateur</a><td>karima</a><td><span class="badge badge-progress">En cours</span></a><td>Moyenne</a><td>13/05/2026</a></tr>
+<tr><td style="font-weight:500">Email qui ne s'envoie pas</a><td>hamid</a><td><span class="badge badge-resolved">Résolu</span></a><td>Haute</a><td>12/05/2026</a></tr>
+<tr><td style="font-weight:500">Problème VPN</a><td>salma</a><td><span class="badge badge-progress">En cours</span></a><td>Haute</a><td>11/05/2026</a></tr>
+<tr><td style="font-weight:500">Mise à jour bloquée</a><td>yassine</a><td><span class="badge badge-open">Ouvert</span></a><td>Moyenne</a><td>10/05/2026</a></tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<div style="margin-top:15px">
+    <a href="/manage-agents/" style="background:rgba(255,255,255,0.2);color:white;padding:8px 20px;border-radius:30px;text-decoration:none"><i class="fas fa-user-plus"></i> Gérer les agents</a>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+:root{--primary:#006B5E;--primary-dark:#004d44;--gray:#64748b;--light:#f8fafc}
+.dashboard{max-width:1300px;margin:0 auto}
+.welcome-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:24px;padding:35px;color:white;margin-bottom:35px;position:relative;overflow:hidden}
+.welcome-card::before{content:'';position:absolute;top:-50%;right:-30%;width:60%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%)}
+.welcome-card h1{font-size:32px;margin-bottom:10px;position:relative;z-index:1}
+.welcome-card p{font-size:14px;opacity:0.9;position:relative;z-index:1}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-bottom:35px}
+.stat-card{background:white;border-radius:20px;padding:25px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;transition:all 0.3s}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,0.1)}
+.stat-icon{width:55px;height:55px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:15px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px}
+.stat-icon i{font-size:24px;color:white}
+.stat-number{font-size:32px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:12px;color:var(--gray);margin-top:5px;text-transform:uppercase;letter-spacing:0.5px}
+.card{background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;margin-bottom:30px;overflow:hidden}
+.card-header{padding:18px 25px;border-bottom:1px solid #e2e8f0;background:var(--light)}
+.card-header h3{font-size:16px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px}
+.btn-take{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;padding:8px 20px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all 0.3s}
+.btn-take:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,107,94,0.3)}
+.btn-treat{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;padding:8px 20px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all 0.3s}
+.btn-treat:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,107,94,0.3)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:15px;background:var(--light);text-align:left;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase}
+.data-table td{padding:15px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.data-table tr:hover{background:var(--light)}
+.badge{padding:5px 14px;border-radius:30px;font-size:11px;font-weight:600}
+.badge-open{background:#dbeafe;color:#1d4ed8}
+.badge-progress{background:#fef3c7;color:#b45309}
+.badge-resolved{background:#d1fae5;color:#065f46}
+.badge-closed{background:#f1f5f9;color:#475569}
+.priority-high{background:#fee2e2;color:#dc2626}
+.priority-medium{background:#fef3c7;color:#b45309}
+.priority-low{background:#d1fae5;color:#065f46}
+.text-center{text-align:center}
+.py-4{padding:40px}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<div class="dashboard">
+<div class="welcome-card">
+<h1><i class="fas fa-headset"></i> Espace Agent Support</h1>
+<p>Bienvenue {{ user.username }}, prenez en charge les tickets</p>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-clock"></i></div>
+<div class="stat-number">15</div>
+<div class="stat-label">À prendre</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-spinner"></i></div>
+<div class="stat-number">12</div>
+<div class="stat-label">En cours</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+<div class="stat-number">10</div>
+<div class="stat-label">Résolus</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-archive"></i></div>
+<div class="stat-number">8</div>
+<div class="stat-label">Fermés</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-inbox"></i> Tickets en attente d'assignation</h3></div>
+<div style="overflow-x:auto">
+<table class="data-table">
+<thead>
+<th>Titre</th>
+<th>Client</th>
+<th>Priorité</th>
+<th>Date</th>
+<th>Action</th>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight:500">Problème connexion WiFi</td>
+<td>yassine</td>
+<td><span class="badge priority-high">Haute</span></td>
+<td>14/05/2026</td>
+<td><a href="/tickets/1/" class="btn-take"><i class="fas fa-hand-paper"></i> Prendre</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Lenteur ordinateur</td>
+<td>karima</td>
+<td><span class="badge priority-medium">Moyenne</span></td>
+<td>13/05/2026</td>
+<td><a href="/tickets/2/" class="btn-take"><i class="fas fa-hand-paper"></i> Prendre</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Email qui ne s'envoie pas</td>
+<td>hamid</td>
+<td><span class="badge priority-high">Haute</span></td>
+<td>12/05/2026</td>
+<td><a href="/tickets/3/" class="btn-take"><i class="fas fa-hand-paper"></i> Prendre</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Problème VPN</td>
+<td>salma</td>
+<td><span class="badge priority-high">Haute</span></td>
+<td>11/05/2026</td>
+<td><a href="/tickets/4/" class="btn-take"><i class="fas fa-hand-paper"></i> Prendre</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Mise à jour bloquée</td>
+<td>yassine</td>
+<td><span class="badge priority-medium">Moyenne</span></td>
+<td>10/05/2026</td>
+<td><a href="/tickets/5/" class="btn-take"><i class="fas fa-hand-paper"></i> Prendre</a></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-tasks"></i> Mes tickets assignés</h3></div>
+<div style="overflow-x:auto">
+<table class="data-table">
+<thead>
+<th>Titre</th>
+<th>Client</th>
+<th>Statut</th>
+<th>Priorité</th>
+<th>Date</th>
+<th>Action</th>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight:500">Imprimante ne répond pas</td>
+<td>karima</td>
+<td><span class="badge badge-progress">En cours</span></td>
+<td><span class="badge priority-medium">Moyenne</span></td>
+<td>09/05/2026</td>
+<td><a href="/tickets/6/" class="btn-treat"><i class="fas fa-edit"></i> Traiter</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Logiciel qui plante</td>
+<td>hamid</td>
+<td><span class="badge badge-progress">En cours</span></td>
+<td><span class="badge priority-high">Haute</span></td>
+<td>08/05/2026</td>
+<td><a href="/tickets/7/" class="btn-treat"><i class="fas fa-edit"></i> Traiter</a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Ecran noir</td>
+<td>salma</td>
+<td><span class="badge badge-progress">En cours</span></td>
+<td><span class="badge priority-high">Haute</span></td>
+<td>07/05/2026</td>
+<td><a href="/tickets/8/" class="btn-treat"><i class="fas fa-edit"></i> Traiter</a></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+{% endblock %}

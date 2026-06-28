@@ -1,0 +1,131 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+:root{--primary:#006B5E;--primary-dark:#004d44;--gray:#64748b;--light:#f8fafc;--success:#10b981;--warning:#f59e0b;--danger:#ef4444}
+.dashboard{max-width:1200px;margin:0 auto}
+.welcome-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:24px;padding:35px;color:white;margin-bottom:35px;position:relative;overflow:hidden}
+.welcome-card::before{content:'';position:absolute;top:-50%;right:-30%;width:60%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%)}
+.welcome-card h1{font-size:32px;margin-bottom:10px;position:relative;z-index:1}
+.welcome-card p{font-size:14px;opacity:0.9;position:relative;z-index:1}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:35px}
+.stat-card{background:white;border-radius:20px;padding:25px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;transition:all 0.3s}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,0.1)}
+.stat-icon{width:60px;height:60px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px}
+.stat-icon i{font-size:28px;color:white}
+.stat-number{font-size:36px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:13px;color:var(--gray);margin-top:5px;text-transform:uppercase;letter-spacing:0.5px}
+.btn-create{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;padding:14px 30px;border-radius:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;margin-bottom:35px;font-weight:600;transition:all 0.3s;border:none;cursor:pointer}
+.btn-create:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,107,94,0.3)}
+.card{background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;overflow:hidden;margin-bottom:30px}
+.card-header{padding:18px 25px;border-bottom:1px solid #e2e8f0;background:var(--light)}
+.card-header h3{font-size:16px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px}
+.badge{padding:5px 14px;border-radius:30px;font-size:11px;font-weight:600}
+.badge-open{background:#dbeafe;color:#1d4ed8}
+.badge-progress{background:#fef3c7;color:#b45309}
+.badge-resolved{background:#d1fae5;color:#065f46}
+.badge-closed{background:#f1f5f9;color:#475569}
+.priority-high{background:#fee2e2;color:#dc2626}
+.priority-medium{background:#fef3c7;color:#b45309}
+.priority-low{background:#d1fae5;color:#065f46}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:15px;background:var(--light);text-align:left;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase}
+.data-table td{padding:15px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.data-table tr:hover{background:var(--light)}
+.empty-state{text-align:center;padding:50px;color:var(--gray)}
+.empty-state i{font-size:50px;margin-bottom:15px;opacity:0.5}
+.tips-card{background:#e0f2fe;border-radius:16px;padding:20px;margin-top:20px;margin-bottom:20px;display:flex;align-items:center;gap:15px;border-left:4px solid #0284c7}
+.tips-card i{font-size:28px;color:#0284c7}
+.tips-card strong{display:block;margin-bottom:5px;color:#0369a1}
+.tips-card p{margin:0;font-size:13px;color:#0c4a6e}
+@media(max-width:768px){.stats-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="dashboard">
+<div class="welcome-card">
+<h1><i class="fas fa-user-circle"></i> Espace Client</h1>
+<p>Bienvenue {{ user.username }}, suivez vos demandes de support</p>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+<div class="stat-number">12</div>
+<div class="stat-label">Mes tickets</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+<div class="stat-number">7</div>
+<div class="stat-label">Résolus</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+<div class="stat-number">5</div>
+<div class="stat-label">En attente</div>
+</div>
+</div>
+
+<a href="/tickets/create/" class="btn-create"><i class="fas fa-plus-circle"></i> Créer un nouveau ticket</a>
+
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-history"></i> Mes tickets récents</h3></div>
+<div style="overflow-x:auto">
+<table class="data-table">
+<thead>
+<th>Titre</th>
+<th>Statut</th>
+<th>Priorité</th>
+<th>Date</th>
+<th>Action</th>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight:500">Problème connexion WiFi</a></td>
+<td><span class="badge badge-open">Ouvert</span></a></td>
+<td><span class="badge priority-high">Haute</span></a></td>
+<td>14/05/2026</a></td>
+<td><a href="/tickets/1/" style="color:#006B5E;text-decoration:none;font-weight:600">Voir détails →</a></a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Lenteur ordinateur</a></td>
+<td><span class="badge badge-progress">En cours</span></a></td>
+<td><span class="badge priority-medium">Moyenne</span></a></td>
+<td>13/05/2026</a></td>
+<td><a href="/tickets/2/" style="color:#006B5E;text-decoration:none;font-weight:600">Voir détails →</a></a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Email qui ne s'envoie pas</a></td>
+<td><span class="badge badge-resolved">Résolu</span></a></td>
+<td><span class="badge priority-high">Haute</span></a></td>
+<td>12/05/2026</a></td>
+<td><a href="/tickets/3/" style="color:#006B5E;text-decoration:none;font-weight:600">Voir détails →</a></a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Problème VPN</a></td>
+<td><span class="badge badge-progress">En cours</span></a></td>
+<td><span class="badge priority-high">Haute</span></a></td>
+<td>11/05/2026</a></td>
+<td><a href="/tickets/4/" style="color:#006B5E;text-decoration:none;font-weight:600">Voir détails →</a></a></td>
+</tr>
+<tr>
+<td style="font-weight:500">Mise à jour bloquée</a></td>
+<td><span class="badge badge-open">Ouvert</span></a></td>
+<td><span class="badge priority-medium">Moyenne</span></a></td>
+<td>10/05/2026</a></td>
+<td><a href="/tickets/5/" style="color:#006B5E;text-decoration:none;font-weight:600">Voir détails →</a></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="tips-card">
+<i class="fas fa-lightbulb"></i>
+<div>
+<strong>Conseil</strong>
+<p>Décrivez précisément votre problème et ajoutez une capture d'écran pour une résolution plus rapide.</p>
+</div>
+</div>
+</div>
+{% endblock %}
